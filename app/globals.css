@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; }
+body { background: #ffffff; color: #0f172a; font-family: Inter, system-ui, sans-serif; }
+h1, h2, h3, .font-display { font-family: 'Bebas Neue', 'Inter', system-ui, sans-serif; font-weight: 400; letter-spacing: 0.02em; }
+
+/* Verde/amarelo do Brasil + laranja do CTA */
+.grad-text { background: linear-gradient(90deg, #009c3b, #046a38 55%, #ffdf00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grad-btn { background: linear-gradient(90deg, #ffa51f, #ff8c00); color: #fff; }
+.grad-btn:hover { filter: brightness(1.06); }
+
+@layer components {
+  /* Botão Comprar — laranja, cantos bem redondos (variante Brasil) */
+  .btn-buy { background: linear-gradient(90deg, #ffa51f, #ff8c00); color: #fff; border-radius: 9999px; box-shadow: 0 10px 24px -8px rgba(255, 141, 0, 0.55); transition: filter 0.15s ease, transform 0.15s ease; }
+  .btn-buy:hover { filter: brightness(1.07); transform: translateY(-1px); }
+}
+
+.card { background: #ffffff; border: 1px solid rgba(15,23,42,.1); box-shadow: 0 2px 8px rgba(4,61,36,.06); border-radius: 1.5rem; }
+
+/* partículas animadas (verde e amarelo) */
+@keyframes floatUp { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: .7; } 100% { transform: translateY(-110vh); opacity: 0; } }
+.particle { position: absolute; bottom: -10px; border-radius: 9999px; background: radial-gradient(circle, #ffdf00, transparent 70%); animation: floatUp linear infinite; pointer-events: none; }
+@keyframes kenburns { 0% { transform: scale(1); } 100% { transform: scale(1.08); } }
+.kenburns { animation: kenburns 24s ease-in-out infinite alternate; }
+@keyframes pulseGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(255,165,31,.35); } 50% { box-shadow: 0 0 32px 6px rgba(255,165,31,.28); } }
+.pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+
+/* faixa verde/amarela em movimento no hero */
+@keyframes slideStripe { 0% { background-position: 0 0; } 100% { background-position: 200% 0; } }
+.brasil-stripe { background: linear-gradient(90deg, #009c3b 0%, #ffdf00 25%, #009c3b 50%, #ffdf00 75%, #009c3b 100%); background-size: 200% 100%; animation: slideStripe 12s linear infinite; }
+
+.article-body h2 { font-size: 1.9rem; margin: 2rem 0 .75rem; color: #043d24; }
+.article-body h3 { font-size: 1.3rem; margin: 1.5rem 0 .5rem; color: #046a38; }
+.article-body p { margin: .75rem 0; line-height: 1.75; color: #1e293b; }
+.article-body ul { list-style: disc; padding-left: 1.4rem; margin: .75rem 0; line-height: 1.7; color: #1e293b; }
+.article-body table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .9rem; display: block; overflow-x: auto; }
+.article-body th, .article-body td { border: 1px solid rgba(15,23,42,.12); padding: .55rem .7rem; text-align: left; }
+.article-body th { background: #e8f5ec; color: #046a38; }
+@media (prefers-reduced-motion: reduce) {
+  .particle, .kenburns, .pulse-glow, .brasil-stripe { animation: none !important; }
+}
